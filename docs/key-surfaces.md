@@ -15,11 +15,13 @@ Coven never reads, proxies, persists, or mints a provider credential. From
 > not read, proxy, persist, or mint Codex, Claude Code, OpenAI, Anthropic, GitHub, or OpenClaw
 > credentials.
 
-So a key surface is always *owned by the runtime*, never by the daemon. What Coven may know is the
-surface's **shape and name** (which environment variable, which login file, which local model
-path), never its value. The manifest in this repo declares argv only: `model_flag`,
-`model_arg_template`, `model_id_transform`, and the install hint that `coven doctor` prints. There
-is deliberately no field for a secret, and adding one would cross the boundary above.
+So a key surface is owned by the runtime, a harness, the operator, or a local service the operator
+runs, never by the Coven daemon. What Coven may know is the surface's **shape and name** (which
+environment variable, which login file, which local model path), never its value. For model
+selection a manifest declares only `model_flag`, `model_arg_template`, and `model_id_transform`;
+the rest of a `RuntimeAdapter` covers launch argv, capabilities, sandbox, continuity, and registry
+metadata, and `install_hint` is the sentence `coven doctor` prints. There is deliberately no field
+for a secret, and adding one would cross the boundary above.
 
 ## The surface taxonomy
 
